@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temperatuur Monitor - Inloggen</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header><div class="brand"><div class="logo">°</div><div><div class="over">ESP32 · BLYNK CLOUD</div><h1>Temperatuur Monitor</h1></div></div><div class="status" id="statusBox"><i id="dot"></i><span id="status">Niet verbonden</span></div></header>
+  <main>
+    <section class="panel login" id="loginPanel">
+      <div class="login-icon">⌁</div>
+      <div class="over">APPARAAT VERBINDEN</div>
+      <h2>Inloggen op Blynk</h2>
+      <p class="intro">Vul de gegevens van jouw Blynk-apparaat in om de temperatuur op dit dashboard te bekijken.</p>
+      <form id="form">
+        <label for="templateId">Template ID</label>
+        <input id="templateId" placeholder="Bijvoorbeeld TMPLxxxxxxxx" autocomplete="off">
+        <label for="deviceName">Device Name</label>
+        <input id="deviceName" placeholder="Naam van je ESP32 in Blynk" autocomplete="off">
+        <label for="token">Blynk Auth Token <b class="required">*</b></label>
+        <input id="token" type="password" placeholder="Plak hier je Auth Token" required autocomplete="off">
+        <label for="pin">Temperatuur Datastream / Virtual Pin <b class="required">*</b></label>
+        <input id="pin" value="V0" placeholder="Bijvoorbeeld V0" required autocomplete="off">
+        <label for="server">Blynk Server</label>
+        <input id="server" value="blynk.cloud" placeholder="blynk.cloud" autocomplete="off">
+        <button id="submit" type="submit">Inloggen en verbinden <span>→</span></button>
+        <p id="message" class="message">Je Auth Token wordt alleen tijdelijk op deze computer gebruikt. Deel deze nooit met anderen.</p>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <section class="panel hero"><div><div class="over">HUIDIGE TEMPERATUUR</div><div class="reading"><span id="temp">--.-</span><small>°C</small></div><p id="updated">Wachten op eerste meting...</p></div><div class="thermo"><div></div></div></section>
+      <section class="stats">
+        <article class="panel"><div class="over">LAAGSTE METING</div><strong id="min">--.- <small>°C</small></strong></article>
+        <article class="panel"><div class="over">HOOGSTE METING</div><strong id="max">--.- <small>°C</small></strong></article>
+        <article class="panel"><div class="over">DATASTREAM</div><strong class="pin" id="pinLabel">—</strong></article>
+      </section>
+      <section class="panel chart"><div class="charthead"><div><div class="over">LIVE GEGEVENS</div><h2>Temperatuurverloop</h2></div><span class="live">● LIVE</span></div><canvas id="graph" height="180"></canvas><div class="axis"><span>Oudste meting</span><span>Laatste meting</span></div></section>
+      <section class="panel account"><div><div class="over">VERBONDEN APPARAAT</div><strong id="deviceLabel">Blynk apparaat</strong></div><button class="logout" id="logout" type="button">Uitloggen</button></section>
+    </section>
+    <footer>Lokale monitor · Vernieuwt iedere 5 seconden · Metingen blijven zichtbaar zolang deze pagina openstaat</footer>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body></html>
